@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&display=swap');
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #2d3355;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3d4570;
+}
+
+input,
+select,
+textarea,
+button {
+  font-family: inherit;
+  outline: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Transition utilities */
+.nav-item {
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.card-hover {
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.btn-primary {
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+.btn-primary:hover {
+  opacity: 0.88;
+}
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+.btn-ghost {
+  transition: background 0.15s ease;
+}
+
+.txn-row {
+  transition: background 0.1s ease;
+}
+
+/* Responsive */
+
+/* Hide desktop sidebar on mobile */
+@media (max-width: 768px) {
+  .sidebar-desktop {
+    display: none !important;
+  }
+  .mobile-menu-btn {
+    display: flex !important;
+  }
+}
+
+/* Show mobile menu button only on small screens */
+.mobile-menu-btn {
+  display: none;
+}
+
+/* Collapse two-column chart grid to single column on small screens */
+@media (max-width: 900px) {
+  .charts-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Tighten content padding on mobile */
+@media (max-width: 600px) {
+  .page-content {
+    padding: 16px !important;
+  }
+  .page-header {
+    padding: 12px 16px !important;
+  }
+  .filter-bar {
+    flex-direction: column !important;
+  }
+  .summary-cards {
+    flex-direction: column !important;
+  }
+}
+
+/* Mobile slide-down nav overlay */
+.mobile-nav {
+  display: none;
+  background: var(--sidebar-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 0;
+}
+.mobile-nav.open {
+  display: block;
+}
